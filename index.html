@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075985">
+<title>أسيوط أونلاين - متجرك الإلكتروني</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Cairo',sans-serif;margin:0;padding:0;box-sizing:border-box}
+body{background:#f1f5f9;color:#1e293b;min-height:100vh;padding-bottom:5rem}
+header{background:linear-gradient(135deg,#075985,#0369a1);color:#fff;padding:1.25rem;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+header h1{font-size:1.5rem;font-weight:900}
+header p{font-size:.8rem;opacity:.9;margin-top:.25rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:0;z-index:90}
+.search{flex:1;position:relative;margin-left:1rem}
+.search input{width:100%;padding:.6rem 2.5rem .6rem .9rem;border:1.5px solid #e2e8f0;border-radius:.75rem;font-size:.9rem;outline:none}
+.search input:focus{border-color:#075985}
+.search span{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#94a3b8}
+.cart-btn{position:relative;background:linear-gradient(135deg,#075985,#0369a1);color:#fff;border:none;padding:.6rem 1rem;border-radius:.75rem;font-weight:700;cursor:pointer;font-size:.9rem}
+.cart-btn .badge{position:absolute;top:-6px;left:-6px;background:#ef4444;color:#fff;width:20px;height:20px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:900}
+main{padding:1rem;max-width:1400px;margin:0 auto}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0;margin-bottom:1rem}
+.cats button{flex:0 0 auto;padding:.5rem 1rem;background:#e0f2fe;color:#075985;border:none;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.cats button.active{background:linear-gradient(135deg,#075985,#0369a1);color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.card{background:#fff;border-radius:1rem;padding:.75rem;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.2s;text-align:center}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.card .img{width:100%;height:120px;background:linear-gradient(135deg,#e0f2fe,#bae6fd);border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:.5rem}
+.card h3{font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.25rem;line-height:1.4;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.card .price{font-size:1rem;font-weight:900;color:#075985;margin-bottom:.5rem}
+.card button{width:100%;padding:.5rem;background:linear-gradient(135deg,#075985,#0369a1);color:#fff;border:none;border-radius:.5rem;font-weight:700;cursor:pointer;font-size:.8rem}
+.card button:disabled{background:#cbd5e1;cursor:not-allowed}
+.cart-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem}
+.cart-modal.open{display:flex}
+.cart-content{background:#fff;border-radius:1rem;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;padding:1.25rem}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid #e2e8f0;padding-bottom:.75rem}
+.cart-header h2{font-size:1.1rem;font-weight:900;color:#075985}
+.close-btn{background:none;border:none;font-size:1.5rem;color:#94a3b8;cursor:pointer}
+.cart-items{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.cart-item{display:flex;align-items:center;gap:.5rem;background:#f8fafc;padding:.6rem;border-radius:.75rem}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info h4{font-size:.85rem;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item .info p{font-size:.75rem;color:#64748b}
+.cart-item .qty{display:flex;align-items:center;gap:.3rem}
+.cart-item .qty button{width:26px;height:26px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer}
+.cart-item .qty span{font-size:.85rem;font-weight:700;min-width:20px;text-align:center}
+.cart-item .remove{background:#fee2e2;color:#991b1b;border:none;width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:700}
+.cart-total{border-top:2px solid #e2e8f0;padding-top:1rem;margin-top:1rem}
+.cart-total .row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem}
+.cart-total .row.total{font-size:1.2rem;font-weight:900;color:#075985}
+.pay-options{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.pay-options label{display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700}
+.pay-options label.checked{border-color:#075985;background:#e0f2fe}
+.pay-options input{accent-color:#075985}
+.form-group{margin-bottom:.75rem}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:#475569;margin-bottom:.25rem}
+.form-group input,.form-group textarea{width:100%;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;font-size:.9rem;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:#075985}
+.checkout-btn{width:100%;padding:.85rem;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:.75rem;font-weight:900;font-size:1rem;cursor:pointer;margin-top:.5rem}
+.empty{text-align:center;padding:2rem;color:#94a3b8}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 12px rgba(0,0,0,.08);padding:.75rem;display:flex;justify-content:center;gap:1.5rem;z-index:50}
+footer a{color:#075985;text-decoration:none;font-size:1.25rem}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.75rem 1.25rem;border-radius:.75rem;font-weight:700;font-size:.85rem;z-index:999;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:640px){
+  .products{grid-template-columns:repeat(2,1fr);gap:.75rem}
+  .card .img{height:100px;font-size:2.5rem}
+  header h1{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛍️ أسيوط أونلاين</h1>
+  <p>متجرك الإلكتروني الموثوق</p>
+</header>
+
+<div class="topbar">
+  <div class="search">
+    <input id="searchInput" type="text" placeholder="ابحث عن منتج...">
+    <span>🔍</span>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 السلة <span class="badge" id="cartCount">0</span></button>
+</div>
+
+<main>
+  <div class="cats" id="categories"></div>
+  <div class="products" id="productsGrid"></div>
+</main>
+
+<div class="cart-modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+  <div class="cart-content" onclick="event.stopPropagation()">
+    <div class="cart-header">
+      <h2>🛒 سلة التسوق</h2>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div id="checkoutSection" style="display:none">
+      <div class="cart-total" id="cartTotal"></div>
+      <div style="margin-top:1rem">
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">💳 طريقة الدفع</h3>
+        <div class="pay-options" id="payOptions">
+          <label><input type="radio" name="pay" value="cod" checked> 💵 كاش عند الاستلام</label>
+          <label><input type="radio" name="pay" value="instapay"> 📱 إنستا باي</label>
+          <label><input type="radio" name="pay" value="wallet"> 📲 فودافون كاش</label>
+        </div>
+        <div class="form-group"><label>الاسم *</label><input id="orderName" placeholder="اسمك الكامل"></div>
+        <div class="form-group"><label>الهاتف *</label><input id="orderPhone" type="tel" placeholder="رقم موبايلك"></div>
+        <div class="form-group"><label>العنوان *</label><textarea id="orderAddress" rows="2" placeholder="العنوان بالتفصيل"></textarea></div>
+        <div class="form-group"><label>ملاحظات (اختياري)</label><textarea id="orderNotes" rows="2" placeholder="أي ملاحظات على الطلب"></textarea></div>
+        <button class="checkout-btn" onclick="submitOrder()">✅ إتمام الطلب عبر واتساب</button>
+      </div>
+    </div>
+    <div id="emptyCartMsg" class="empty">🛒 السلة فارغة</div>
+  </div>
+</div>
+
+<footer>
+  <a href="#" title="فيسبوك">📘</a>
+  <a href="#" title="إنستجرام">📷</a>
+  <a href="#" title="تيك توك">🎵</a>
+  <a href="https://wa.me/201096267959" target="_blank" title="واتساب">💬</a>
+</footer>
+
+<script>
+  // ========== DATA ==========
+const STORAGE_KEY = 'asyut_online_v1';
+const WHATSAPP_NUMBER = '201096267959';
+let DB = {
+  products: [],
+  settings: { storeName: 'أسيوط أونلاين', currency: 'ج.م', whatsapp: WHATSAPP_NUMBER }
+};
+let cart = [];
+let activeCategory = 'all';
+let searchQuery = '';
+
+function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
+function loadDB() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) { try { DB = JSON.parse(raw); } catch(e) { seedData(); } }
+  else { seedData(); }
+}
+function seedData() {
+  DB.products = [
+    { id:uid(), name:'شاي ليبتون 250 جم', category:'مواد غذائية', price:60, stock:50, img:'🍵' },
+    { id:uid(), name:'سكر 1 كجم', category:'مواد غذائية', price:35, stock:100, img:'🧂' },
+    { id:uid(), name:'زيت عافية 800 مل', category:'مواد غذائية', price:92, stock:35, img:'🫒' },
+    { id:uid(), name:'بيبسي 330 مل', category:'مشروبات', price:12, stock:150, img:'🥤' },
+    { id:uid(), name:'مياه معدنية 1.5 لتر', category:'مشروبات', price:8, stock:300, img:'💧' },
+    { id:uid(), name:'شيبسي كبير', category:'سناكس', price:12, stock:80, img:'🍟' },
+    { id:uid(), name:'بسكويت شاي', category:'سناكس', price:15, stock:100, img:'🍪' },
+    { id:uid(), name:'باراسيتامول 500 مجم', category:'أدوية', price:15, stock:200, img:'💊' },
+    { id:uid(), name:'فيتامين C 1000', category:'أدوية', price:55, stock:60, img:'💊' },
+    { id:uid(), name:'منظف أرضيات 1 لتر', category:'منظفات', price:45, stock:40, img:'🧴' }
+  ];
+  saveDB();
+}
+function uid() { return 'id_' + Math.random().toString(36).substr(2,9) + Date.now().toString(36); }
+function fmtMoney(n) { return Number(n||0).toFixed(2) + ' ' + DB.settings.currency; }
+function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+// ========== RENDER ==========
+function renderCategories() {
+  const cats = [...new Set(DB.products.map(p => p.category).filter(Boolean))];
+  const div = document.getElementById('categories');
+  div.innerHTML = `<button class="${activeCategory==='all'?'active':''}" onclick="setCategory('all')">📦 الكل</button>` +
+    cats.map(c => `<button class="${activeCategory===c?'active':''}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join('');
+}
+function setCategory(cat) { activeCategory = cat; renderCategories(); renderProducts(); }
+function renderProducts() {
+  let list = DB.products.filter(p => p.stock > 0);
+  if (activeCategory !== 'all') list = list.filter(p => p.category === activeCategory);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p => p.name.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q));
+  }
+  const grid = document.getElementById('productsGrid');
+  if (list.length === 0) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 لا توجد منتجات مطابقة</div>'; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      <div class="img">${p.img || '📦'}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="price">${fmtMoney(p.price)}</div>
+      <button onclick="addToCart('${p.id}')">➕ أضف للسلة</button>
+    </div>
+  `).join('');
+}
+
+// ========== CART ==========
+function addToCart(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p || p.stock <= 0) { toast('⚠️ المنتج غير متوفر'); return; }
+  const item = cart.find(c => c.productId === id);
+  if (item) {
+    if (item.qty >= p.stock) { toast('⚠️ الكمية المتاحة لا تكفي'); return; }
+    item.qty++;
+  } else {
+    cart.push({ productId: id, name: p.name, price: p.price, qty: 1, img: p.img });
+  }
+  renderCart();
+  toast('✅ أضيف للسلة');
+}
+function renderCart() {
+  const count = cart.reduce((s,c) => s + c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const itemsDiv = document.getElementById('cartItems');
+  const checkoutSection = document.getElementById('checkoutSection');
+  const emptyMsg = document.getElementById('emptyCartMsg');
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = '';
+    checkoutSection.style.display = 'none';
+    emptyMsg.style.display = 'block';
+    return;
+  }
+  emptyMsg.style.display = 'none';
+  checkoutSection.style.display = 'block';
+  itemsDiv.innerHTML = cart.map((c, i) => `
+    <div class="cart-item">
+      <div class="img" style="width:40px;height:40px;font-size:1.5rem;border-radius:.5rem;background:#e0f2fe;display:flex;align-items:center;justify-content:center">${c.img || '📦'}</div>
+      <div class="info">
+        <h4>${esc(c.name)}</h4>
+        <p>${fmtMoney(c.price)} × ${c.qty}</p>
+      </div>
+      <div class="qty">
+        <button onclick="decQty(${i})">−</button>
+        <span>${c.qty}</span>
+        <button onclick="incQty(${i})">+</button>
+      </div>
+      <button class="remove" onclick="removeItem(${i})">×</button>
+    </div>
+  `).join('');
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const shipping = subtotal >= 200 ? 0 : 20;
+  const total = subtotal + shipping;
+  document.getElementById('cartTotal').innerHTML = `
+    <div class="row"><span>المجموع الفرعي</span><span>${fmtMoney(subtotal)}</span></div>
+    <div class="row"><span>الشحن</span><span>${shipping === 0 ? '🎉 مجاني' : fmtMoney(shipping)}</span></div>
+    <div class="row total"><span>الإجمالي</span><span>${fmtMoney(total)}</span></div>
+  `;
+  document.querySelectorAll('#payOptions label').forEach(label => {
+    label.classList.toggle('checked', label.querySelector('input').checked);
+  });
+}
+function incQty(i) {
+  const c = cart[i];
+  const p = DB.products.find(x => x.id === c.productId);
+  if (c.qty >= p.stock) { toast('⚠️ الكمية لا تكفي'); return; }
+  c.qty++; renderCart();
+}
+function decQty(i) { if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1); renderCart(); }
+function removeItem(i) { cart.splice(i,1); renderCart(); }
+function openCart() { document.getElementById('cartModal').classList.add('open'); renderCart(); }
+function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+// ========== CHECKOUT ==========
+function submitOrder() {
+  if (cart.length === 0) { toast('⚠️ السلة فارغة'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const address = document.getElementById('orderAddress').value.trim();
+  const notes = document.getElementById('orderNotes').value.trim();
+  if (!name || !phone || !address) { toast('⚠️ املأ الاسم والهاتف والعنوان'); return; }
+  const pay = document.querySelector('#payOptions input:checked').value;
+  const payLabel = pay === 'cod' ? 'كاش عند الاستلام' : pay === 'instapay' ? 'إنستا باي' : 'فودافون كاش';
+  const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const shipping = subtotal >= 200 ? 0 : 20;
+  const total = subtotal + shipping;
+  const orderId = 'ORD-' + Date.now().toString().slice(-6);
+  let msg = `🛒 *طلب جديد #${orderId}*\n\n`;
+  msg += `👤 *العميل:* ${name}\n`;
+  msg += `📱 *الهاتف:* ${phone}\n`;
+  msg += `📍 *العنوان:* ${address}\n`;
+  if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
+  msg += `\n📦 *المنتجات:*\n`;
+  cart.forEach(c => { msg += `• ${c.name} × ${c.qty} = ${fmtMoney(c.price*c.qty)}\n`; });
+  msg += `\nالمجموع الفرعي: ${fmtMoney(subtotal)}\n`;
+  msg += `الشحن: ${shipping === 0 ? 'مجاني 🎉' : fmtMoney(shipping)}\n`;
+  msg += `*الإجمالي: ${fmtMoney(total)}*\n`;
+  msg += `💳 *طريقة الدفع:* ${payLabel}\n\n`;
+  msg += `شكراً لتسوقكم من أسيوط أونلاين 🌹`;
+  const encoded = encodeURIComponent(msg);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+  cart = []; renderCart(); closeCart();
+  toast('✅ تم إرسال الطلب عبر واتساب');
+}
+
+// ========== INIT ==========
+loadDB();
+renderCategories();
+renderProducts();
+renderCart();
+document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderProducts(); };
+document.querySelectorAll('#payOptions input').forEach(r => r.onchange = renderCart);
+
+// ========== SERVICE WORKER ==========
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error:', e));
+  });
+}
+</script>
+</body>
+</html>
